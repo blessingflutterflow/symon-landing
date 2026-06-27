@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Symon's Kitchin — A taste of home, delivered</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1A0A00;
+    --surface:#2A1508;
+    --surface-2:#3D1E0C;
+    --gold:#C8880A;
+    --gold-light:#E0A020;
+    --cream:#FAF0DC;
+    --cream-muted:#B09060;
+    --divider:#3D1E0C;
+    --serif:"Fraunces",Georgia,serif;
+    --sans:"Inter",system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--cream);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5;
+  }
+  ::selection{background:var(--gold);color:var(--bg)}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+
+  /* ---------- nav ---------- */
+  .nav{position:fixed;top:0;left:0;width:100%;z-index:100;
+    transition:background .3s ease,border-color .3s ease;border-bottom:1px solid transparent}
+  .nav.scrolled{background:rgba(26,10,0,.82);backdrop-filter:blur(14px);border-color:var(--divider)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .logo{display:flex;flex-direction:column;line-height:1}
+  .logo .lt{font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:.02em;color:var(--cream)}
+  .logo .lt b{color:var(--gold-light)}
+  .logo .ls{font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--cream-muted);margin-top:4px}
+  .nav-links{display:flex;gap:34px;font-size:14px;font-weight:500;color:var(--cream-muted)}
+  .nav-links a:hover{color:var(--cream)}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:14px;
+    padding:12px 22px;border-radius:100px;transition:transform .2s ease,box-shadow .2s ease}
+  .btn-gold{background:var(--gold);color:var(--bg)}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(200,136,10,.35)}
+  @media(max-width:820px){.nav-links{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding-top:90px;overflow:hidden}
+  .hero-glow{position:absolute;right:-6%;top:50%;transform:translateY(-50%);
+    width:760px;height:760px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle, rgba(224,160,32,.30) 0%, rgba(200,136,10,.10) 38%, transparent 66%);
+    filter:blur(8px)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;width:100%;position:relative;z-index:2}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.28em;
+    text-transform:uppercase;color:var(--gold-light);margin-bottom:26px;font-weight:600}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold)}
+  h1.hero-title{font-family:var(--serif);font-weight:600;font-size:clamp(44px,6vw,80px);
+    line-height:1.02;letter-spacing:-.01em;color:var(--cream)}
+  h1.hero-title em{font-style:italic;color:var(--gold-light)}
+  .hero-sub{margin-top:26px;font-size:clamp(16px,1.5vw,19px);color:var(--cream-muted);max-width:46ch}
+  .stores{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap}
+  .store{display:flex;align-items:center;gap:11px;padding:12px 20px;border-radius:14px;
+    background:var(--surface);border:1px solid var(--surface-2);transition:border-color .2s,transform .2s}
+  .store:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .store svg{width:24px;height:24px;fill:var(--cream)}
+  .store .st{display:flex;flex-direction:column;line-height:1.15}
+  .store .st small{font-size:10px;color:var(--cream-muted);letter-spacing:.04em}
+  .store .st span{font-size:15px;font-weight:600;color:var(--cream)}
+  .hero-trust{margin-top:30px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--cream-muted)}
+  .stars{color:var(--gold-light);letter-spacing:2px}
+
+  /* hero plate */
+  .plate-stage{position:relative;display:flex;justify-content:center;align-items:center}
+  .plate{position:relative;width:min(78%,460px);aspect-ratio:1;border-radius:50%;overflow:hidden;
+    box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(224,160,32,.18),0 0 60px rgba(200,136,10,.25);
+    will-change:transform}
+  .plate img{width:100%;height:100%;object-fit:cover;transform:scale(1.18)}
+  .float-card{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;
+    background:rgba(42,21,8,.86);backdrop-filter:blur(8px);border:1px solid var(--surface-2);
+    box-shadow:0 18px 40px rgba(0,0,0,.45);z-index:3}
+  .float-card.fc1{left:-4%;top:16%}
+  .float-card.fc2{right:-2%;bottom:14%}
+  .float-card .fi{width:42px;height:42px;border-radius:10px;overflow:hidden;flex:0 0 auto}
+  .float-card .fi img{width:100%;height:100%;object-fit:cover}
+  .float-card .fx small{display:block;font-size:11px;color:var(--cream-muted)}
+  .float-card .fx span{font-size:14px;font-weight:600;color:var(--cream)}
+  .float-card .badge{margin-left:6px;background:var(--gold);color:var(--bg);font-size:12px;font-weight:700;
+    padding:5px 10px;border-radius:8px}
+  @media(max-width:880px){
+    .hero-grid{grid-template-columns:1fr;gap:50px}
+    .plate-stage{order:-1}
+  }
+
+  /* ---------- marquee ---------- */
+  .marquee{border-top:1px solid var(--divider);border-bottom:1px solid var(--divider);
+    background:var(--surface);padding:18px 0;overflow:hidden;white-space:nowrap}
+  .marquee-track{display:inline-flex;gap:48px;will-change:transform}
+  .marquee span{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--cream-muted)}
+  .marquee span b{color:var(--gold-light);font-style:normal;font-weight:600}
+
+  /* ---------- sections ---------- */
+  section{position:relative}
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 60px}
+  .kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-light);font-weight:600}
+  .sec-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(32px,4.4vw,54px);
+    line-height:1.06;margin-top:16px;color:var(--cream)}
+  .sec-head p{margin-top:18px;color:var(--cream-muted);font-size:17px}
+
+  .steps{padding:120px 0}
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .step{background:var(--surface);border:1px solid var(--surface-2);border-radius:20px;padding:38px 32px}
+  .step .num{font-family:var(--serif);font-size:46px;color:var(--gold);line-height:1}
+  .step h3{font-size:21px;font-weight:700;margin:18px 0 10px;color:var(--cream)}
+  .step p{color:var(--cream-muted);font-size:15px}
+  @media(max-width:880px){.steps-grid{grid-template-columns:1fr}}
+
+  /* food features */
+  .food{padding:40px 0 120px}
+  .dish{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:120px}
+  .dish:last-child{margin-bottom:0}
+  .dish.rev .dish-media{order:2}
+  .dish-media{position:relative}
+  .dish-media .frame{border-radius:22px;overflow:hidden;aspect-ratio:16/10;
+    box-shadow:0 30px 70px rgba(0,0,0,.5);position:relative}
+  .dish-media .frame::after{content:"";position:absolute;inset:0;
+    background:radial-gradient(120% 100% at 50% 50%,transparent 55%,rgba(26,10,0,.55) 100%)}
+  .dish-media img{width:100%;height:100%;object-fit:cover}
+  .dish-body .dn{font-family:var(--serif);font-size:clamp(30px,3.6vw,46px);font-weight:600;color:var(--cream);line-height:1.05}
+  .dish-body .dd{margin-top:18px;color:var(--cream-muted);font-size:17px;max-width:42ch}
+  .dish-body .tags{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+  .tag{font-size:13px;color:var(--gold-light);border:1px solid var(--surface-2);
+    padding:7px 14px;border-radius:100px;background:var(--surface)}
+  @media(max-width:880px){.dish{grid-template-columns:1fr;gap:28px;margin-bottom:80px}.dish.rev .dish-media{order:0}}
+
+  /* stats band */
+  .stats{background:var(--surface);border-top:1px solid var(--divider);border-bottom:1px solid var(--divider);padding:80px 0}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+  .stat .sv{font-family:var(--serif);font-size:clamp(34px,4vw,52px);font-weight:600;color:var(--gold-light)}
+  .stat .sl{margin-top:8px;font-size:14px;color:var(--cream-muted);letter-spacing:.02em}
+  @media(max-width:680px){.stats-grid{grid-template-columns:1fr 1fr;gap:40px 24px}}
+
+  /* partner band */
+  .partner{padding:120px 0}
+  .partner-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .pcard{border-radius:22px;padding:46px 40px;border:1px solid var(--surface-2);
+    background:linear-gradient(160deg,var(--surface),rgba(42,21,8,.4))}
+  .pcard .pi{font-size:26px}
+  .pcard h3{font-family:var(--serif);font-size:28px;font-weight:600;margin:16px 0 12px;color:var(--cream)}
+  .pcard p{color:var(--cream-muted);font-size:15px;margin-bottom:26px}
+  .link-gold{color:var(--gold-light);font-weight:600;font-size:15px;display:inline-flex;gap:8px;align-items:center}
+  .link-gold:hover{gap:12px;transition:gap .2s}
+  @media(max-width:760px){.partner-grid{grid-template-columns:1fr}}
+
+  /* final cta */
+  .cta-final{padding:140px 0;text-align:center;position:relative;overflow:hidden}
+  .cta-final .cglow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:700px;height:700px;
+    border-radius:50%;background:radial-gradient(circle,rgba(224,160,32,.18),transparent 65%);pointer-events:none}
+  .cta-final h2{font-family:var(--serif);font-weight:600;font-size:clamp(40px,6vw,82px);line-height:1.02;position:relative}
+  .cta-final h2 em{font-style:italic;color:var(--gold-light)}
+  .cta-final p{color:var(--cream-muted);font-size:18px;margin:22px auto 40px;max-width:40ch;position:relative}
+  .cta-final .stores{justify-content:center;position:relative}
+
+  /* footer */
+  footer{border-top:1px solid var(--divider);padding:50px 0 60px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .foot .fmeta{font-size:13px;color:var(--cream-muted)}
+  .foot .flinks{display:flex;gap:26px;font-size:13px;color:var(--cream-muted)}
+  .foot .flinks a:hover{color:var(--cream)}
+
+  [data-reveal]{opacity:0;transform:translateY(36px)}
+</style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="wrap nav-in">
+      <div class="logo">
+        <div class="lt">Symon's <b>Kitchin</b></div>
+        <div class="ls">A taste of home</div>
+      </div>
+      <div class="nav-links">
+        <a href="#how">How it works</a>
+        <a href="#menu">The food</a>
+        <a href="#partner">Drive &amp; earn</a>
+      </div>
+      <a href="#get" class="btn btn-gold">Get the app</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-glow"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow" data-reveal>Est. 2015 · South Africa</div>
+        <h1 class="hero-title" data-reveal>A taste of<br><em>home</em>, delivered.</h1>
+        <p class="hero-sub" data-reveal>Real South African home cooking — oxtail, wors, lamb shank and more — cooked fresh and tracked to your door. Order in a few taps.</p>
+        <div class="stores" data-reveal>
+          <a href="#get" class="store">
+            <svg viewBox="0 0 24 24"><path d="M16.5 1.6c0 1.1-.4 2.2-1.2 3-.8.9-2 1.6-3.1 1.5-.1-1.1.4-2.2 1.1-3 .8-.9 2.1-1.5 3.2-1.5zM20.6 17c-.5 1.2-.8 1.7-1.5 2.8-1 1.5-2.3 3.3-4 3.3-1.5 0-1.9-1-3.9-1-2 0-2.5 1-3.9 1-1.7 0-3-1.7-3.9-3.1-2.7-4-3-8.6-1.3-11.1 1.2-1.8 3-2.8 4.8-2.8 1.8 0 2.9 1 4.4 1 1.4 0 2.3-1 4.4-1 1.5 0 3.2.8 4.3 2.3-3.8 2-3.2 7.4.5 8.6z"/></svg>
+            <span class="st"><small>Download on the</small><span>App Store</span></span>
+          </a>
+          <a href="#get" class="store">
+            <svg viewBox="0 0 24 24"><path d="M3.6 2.3c-.3.3-.5.7-.5 1.3v16.8c0 .6.2 1 .5 1.3l.1.1L13 12.6v-.2L3.7 2.2l-.1.1zM16.3 15.9l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.8 2zM15.8 16.4l-3.2-3.2-9 9c.4.4 1 .4 1.7.1l10.5-5.9zM4.3 2.2l11 6.2-1.1-.1L4.3 2.2z"/></svg>
+            <span class="st"><small>Get it on</small><span>Google Play</span></span>
+          </a>
+        </div>
+        <div class="hero-trust" data-reveal><span class="stars">★★★★★</span> Loved by hungry locals since 2015</div>
+      </div>
+
+      <div class="plate-stage">
+        <div class="plate" id="plate" data-reveal>
+          <img src="assets/oxtail.jpg" alt="Oxtail in rich gravy">
+        </div>
+        <div class="float-card fc1" data-reveal>
+          <div class="fi"><img src="assets/wings.jpg" alt=""></div>
+          <div class="fx"><small>Now cooking</small><span>Full Wings</span></div>
+        </div>
+        <div class="float-card fc2" data-reveal>
+          <div class="fi"><img src="assets/quarter_wors.jpg" alt=""></div>
+          <div class="fx"><small>Quarter &amp; Wors</small><span>R149.50</span></div>
+          <div class="badge">Add +</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MARQUEE -->
+  <div class="marquee">
+    <div class="marquee-track" id="marquee">
+      <span>Oxtail <b>·</b> Mogodu <b>·</b> Inhloko <b>·</b> Lamb Shank <b>·</b> Full Chicken <b>·</b> Cowheels <b>·</b> Beef Stew <b>·</b> Chicken Livers <b>·</b> Wors &amp; Pap <b>·</b> Platters <b>·</b>&nbsp;</span>
+      <span>Oxtail <b>·</b> Mogodu <b>·</b> Inhloko <b>·</b> Lamb Shank <b>·</b> Full Chicken <b>·</b> Cowheels <b>·</b> Beef Stew <b>·</b> Chicken Livers <b>·</b> Wors &amp; Pap <b>·</b> Platters <b>·</b>&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="steps" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker" data-reveal>How it works</div>
+        <h2 data-reveal>From our kitchen to your door</h2>
+        <p data-reveal>No phone calls, no waiting on the line. Just real food, a few taps away.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step" data-reveal>
+          <div class="num">01</div>
+          <h3>Browse the menu</h3>
+          <p>Scroll real photos of every dish — from chicken livers to full platters — with honest prices.</p>
+        </div>
+        <div class="step" data-reveal>
+          <div class="num">02</div>
+          <h3>Order &amp; pay securely</h3>
+          <p>Add to cart and check out in seconds with secure Paystack payments. Done.</p>
+        </div>
+        <div class="step" data-reveal>
+          <div class="num">03</div>
+          <h3>Track to your door</h3>
+          <p>Watch your driver on a live map, all the way from our kitchen to your gate.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE FOOD -->
+  <section class="food" id="menu">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker" data-reveal>The food</div>
+        <h2 data-reveal>Cooked like home. Plated like a feast.</h2>
+        <p data-reveal>A taste of what's on the menu — and there are 30+ more where these came from.</p>
+      </div>
+
+      <div class="dish" data-reveal>
+        <div class="dish-media"><div class="frame"><img src="assets/quarter_wors.jpg" alt="Quarter Chicken & Wors"></div></div>
+        <div class="dish-body">
+          <div class="dn">Quarter Chicken &amp; Wors</div>
+          <p class="dd">Flame-grilled chicken and a proper coil of boerewors, served on cabbage with your choice of pap or rice.</p>
+          <div class="tags"><span class="tag">Grilled</span><span class="tag">Serves 1</span><span class="tag">R149.50</span></div>
+        </div>
+      </div>
+
+      <div class="dish rev" data-reveal>
+        <div class="dish-media"><div class="frame"><img src="assets/wings.jpg" alt="Full Wings"></div></div>
+        <div class="dish-body">
+          <div class="dn">Full Wings, char-grilled</div>
+          <p class="dd">Five smoky wings finished with fresh tomato-and-onion relish. Served with pap or rice and your choice of sides.</p>
+          <div class="tags"><span class="tag">Smoky</span><span class="tag">Fan favourite</span><span class="tag">Relish</span></div>
+        </div>
+      </div>
+
+      <div class="dish" data-reveal>
+        <div class="dish-media"><div class="frame"><img src="assets/lamb_shank.jpg" alt="Lamb Shank"></div></div>
+        <div class="dish-body">
+          <div class="dn">Slow-braised Lamb Shank</div>
+          <p class="dd">Fall-off-the-bone lamb in a rich, hearty gravy with vegetables. The Sunday-lunch feeling, any day of the week.</p>
+          <div class="tags"><span class="tag">Premium</span><span class="tag">Slow-cooked</span><span class="tag">R285</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="wrap">
+      <div class="stats-grid">
+        <div class="stat" data-reveal><div class="sv"><span class="count" data-to="2015" data-raw="1">2015</span></div><div class="sl">Serving since</div></div>
+        <div class="stat" data-reveal><div class="sv"><span class="count" data-to="30">0</span>+</div><div class="sl">Dishes on the menu</div></div>
+        <div class="stat" data-reveal><div class="sv">Live</div><div class="sl">Map order tracking</div></div>
+        <div class="stat" data-reveal><div class="sv">100%</div><div class="sl">Secure Paystack pay</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNER -->
+  <section class="partner" id="partner">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker" data-reveal>Join the marketplace</div>
+        <h2 data-reveal>More than a meal — a movement</h2>
+      </div>
+      <div class="partner-grid">
+        <div class="pcard" data-reveal>
+          <div class="pi">🛵</div>
+          <h3>Drive &amp; earn</h3>
+          <p>Deliver in your area on your own time. Accept orders, follow the route, and watch your wallet grow with every drop-off.</p>
+          <a href="#get" class="link-gold">Become a driver →</a>
+        </div>
+        <div class="pcard" data-reveal>
+          <div class="pi">🍳</div>
+          <h3>Partner your kitchen</h3>
+          <p>Got a kitchen? List your menu, manage orders, and reach hungry customers near you — all from one simple dashboard.</p>
+          <a href="#get" class="link-gold">List your restaurant →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="cta-final" id="get">
+    <div class="cglow"></div>
+    <div class="wrap">
+      <h2 data-reveal>Hungry yet? <em>Let's eat.</em></h2>
+      <p data-reveal>Download Symon's Kitchin and get real home cooking delivered tonight.</p>
+      <div class="stores" data-reveal>
+        <a href="#" class="store">
+          <svg viewBox="0 0 24 24"><path d="M16.5 1.6c0 1.1-.4 2.2-1.2 3-.8.9-2 1.6-3.1 1.5-.1-1.1.4-2.2 1.1-3 .8-.9 2.1-1.5 3.2-1.5zM20.6 17c-.5 1.2-.8 1.7-1.5 2.8-1 1.5-2.3 3.3-4 3.3-1.5 0-1.9-1-3.9-1-2 0-2.5 1-3.9 1-1.7 0-3-1.7-3.9-3.1-2.7-4-3-8.6-1.3-11.1 1.2-1.8 3-2.8 4.8-2.8 1.8 0 2.9 1 4.4 1 1.4 0 2.3-1 4.4-1 1.5 0 3.2.8 4.3 2.3-3.8 2-3.2 7.4.5 8.6z"/></svg>
+          <span class="st"><small>Download on the</small><span>App Store</span></span>
+        </a>
+        <a href="#" class="store">
+          <svg viewBox="0 0 24 24"><path d="M3.6 2.3c-.3.3-.5.7-.5 1.3v16.8c0 .6.2 1 .5 1.3l.1.1L13 12.6v-.2L3.7 2.2l-.1.1zM16.3 15.9l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.8 2zM15.8 16.4l-3.2-3.2-9 9c.4.4 1 .4 1.7.1l10.5-5.9z"/></svg>
+          <span class="st"><small>Get it on</small><span>Google Play</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot">
+      <div class="logo">
+        <div class="lt">Symon's <b>Kitchin</b></div>
+        <div class="ls">A taste of home · Est. 2015</div>
+      </div>
+      <div class="flinks">
+        <a href="#how">How it works</a>
+        <a href="#menu">The food</a>
+        <a href="#partner">Drive &amp; earn</a>
+        <a href="#get">Get the app</a>
+      </div>
+      <div class="fmeta">© 2026 Symon's Kitchin. Made with fire 🔥</div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // nav background on scroll
+    const nav = document.getElementById("nav");
+    ScrollTrigger.create({ start: "top -40", onUpdate: s => nav.classList.toggle("scrolled", s.scroll() > 40) });
+
+    // hero entrance
+    gsap.to(".hero-copy [data-reveal]", { opacity:1, y:0, duration:.9, stagger:.12, ease:"power3.out", delay:.15 });
+    gsap.to("#plate", { opacity:1, y:0, scale:1, duration:1.1, ease:"power3.out", delay:.3 });
+    gsap.to(".float-card", { opacity:1, y:0, duration:.7, stagger:.15, ease:"power3.out", delay:.9 });
+
+    // gentle float loops
+    gsap.to("#plate", { y:"-=14", duration:3.2, ease:"sine.inOut", yoyo:true, repeat:-1 });
+    gsap.to(".fc1", { y:"+=12", duration:3.8, ease:"sine.inOut", yoyo:true, repeat:-1 });
+    gsap.to(".fc2", { y:"-=12", duration:4.2, ease:"sine.inOut", yoyo:true, repeat:-1 });
+
+    // generic reveal-on-scroll (everything except hero, already shown)
+    gsap.utils.toArray("[data-reveal]").forEach(el => {
+      if (el.closest(".hero")) return;
+      gsap.to(el, {
+        opacity:1, y:0, duration:.8, ease:"power3.out",
+        scrollTrigger:{ trigger:el, start:"top 85%" }
+      });
+    });
+
+    // plate parallax on scroll
+    gsap.to(".plate img", { yPercent:8, ease:"none", scrollTrigger:{ trigger:".hero", start:"top top", end:"bottom top", scrub:true }});
+
+    // marquee loop
+    gsap.to("#marquee", { xPercent:-50, duration:24, ease:"none", repeat:-1 });
+
+    // count-up stats
+    gsap.utils.toArray(".count").forEach(el => {
+      const to = +el.dataset.to, raw = el.dataset.raw;
+      ScrollTrigger.create({
+        trigger:el, start:"top 88%", once:true,
+        onEnter:()=>{ let o={v:+el.textContent||0};
+          gsap.to(o,{v:to,duration:1.6,ease:"power2.out",
+            onUpdate:()=>{ el.textContent = raw ? Math.round(o.v) : Math.round(o.v); }});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
