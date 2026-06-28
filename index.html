@@ -4,6 +4,25 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Symon's Kitchin — A taste of home, delivered</title>
+<meta name="description" content="Real South African home cooking — oxtail, wors, lamb shank and more — cooked fresh and delivered hot to your door. Order on the app or right in your browser." />
+<meta name="theme-color" content="#1A0A00" />
+<link rel="canonical" href="https://symon-landing.vercel.app/" />
+
+<!-- Open Graph: rich preview when shared on WhatsApp / Facebook / LinkedIn -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Symon's Kitchin" />
+<meta property="og:locale" content="en_ZA" />
+<meta property="og:url" content="https://symon-landing.vercel.app/" />
+<meta property="og:title" content="Symon's Kitchin — A taste of home, delivered" />
+<meta property="og:description" content="Real South African home cooking — oxtail, wors, lamb shank and more — cooked fresh and delivered hot to your door. Order on the app or in your browser." />
+<meta property="og:image" content="https://symon-landing.vercel.app/assets/oxtail.jpg" />
+<meta property="og:image:alt" content="Oxtail in rich gravy from Symon's Kitchin" />
+
+<!-- Twitter / X card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Symon's Kitchin — A taste of home, delivered" />
+<meta name="twitter:description" content="Real South African home cooking, delivered hot. Order on the app or in your browser." />
+<meta name="twitter:image" content="https://symon-landing.vercel.app/assets/oxtail.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -172,6 +191,8 @@
 
   [data-reveal]{opacity:0;transform:translateY(36px)}
 </style>
+<!-- Safety net: if JavaScript is disabled entirely, show all content (no animation). -->
+<noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body>
 
@@ -200,11 +221,11 @@
         <h1 class="hero-title" data-reveal>A taste of<br><em>home</em>, delivered.</h1>
         <p class="hero-sub" data-reveal>Real South African home cooking — oxtail, wors, lamb shank and more — cooked fresh and tracked to your door. Order in a few taps.</p>
         <div class="stores" data-reveal>
-          <a href="#get" class="store">
-            <svg viewBox="0 0 24 24"><path d="M16.5 1.6c0 1.1-.4 2.2-1.2 3-.8.9-2 1.6-3.1 1.5-.1-1.1.4-2.2 1.1-3 .8-.9 2.1-1.5 3.2-1.5zM20.6 17c-.5 1.2-.8 1.7-1.5 2.8-1 1.5-2.3 3.3-4 3.3-1.5 0-1.9-1-3.9-1-2 0-2.5 1-3.9 1-1.7 0-3-1.7-3.9-3.1-2.7-4-3-8.6-1.3-11.1 1.2-1.8 3-2.8 4.8-2.8 1.8 0 2.9 1 4.4 1 1.4 0 2.3-1 4.4-1 1.5 0 3.2.8 4.3 2.3-3.8 2-3.2 7.4.5 8.6z"/></svg>
-            <span class="st"><small>Download on the</small><span>App Store</span></span>
+          <a href="https://symonskitechen.web.app" class="store" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            <span class="st"><small>iPhone users?</small><span>Order on Web</span></span>
           </a>
-          <a href="#get" class="store">
+          <a href="https://play.google.com/store/apps/details?id=com.symonskitchin.symons_app" class="store" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24"><path d="M3.6 2.3c-.3.3-.5.7-.5 1.3v16.8c0 .6.2 1 .5 1.3l.1.1L13 12.6v-.2L3.7 2.2l-.1.1zM16.3 15.9l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.8 2zM15.8 16.4l-3.2-3.2-9 9c.4.4 1 .4 1.7.1l10.5-5.9zM4.3 2.2l11 6.2-1.1-.1L4.3 2.2z"/></svg>
             <span class="st"><small>Get it on</small><span>Google Play</span></span>
           </a>
@@ -346,11 +367,11 @@
       <h2 data-reveal>Hungry yet? <em>Let's eat.</em></h2>
       <p data-reveal>Download Symon's Kitchin and get real home cooking delivered tonight.</p>
       <div class="stores" data-reveal>
-        <a href="#" class="store">
-          <svg viewBox="0 0 24 24"><path d="M16.5 1.6c0 1.1-.4 2.2-1.2 3-.8.9-2 1.6-3.1 1.5-.1-1.1.4-2.2 1.1-3 .8-.9 2.1-1.5 3.2-1.5zM20.6 17c-.5 1.2-.8 1.7-1.5 2.8-1 1.5-2.3 3.3-4 3.3-1.5 0-1.9-1-3.9-1-2 0-2.5 1-3.9 1-1.7 0-3-1.7-3.9-3.1-2.7-4-3-8.6-1.3-11.1 1.2-1.8 3-2.8 4.8-2.8 1.8 0 2.9 1 4.4 1 1.4 0 2.3-1 4.4-1 1.5 0 3.2.8 4.3 2.3-3.8 2-3.2 7.4.5 8.6z"/></svg>
-          <span class="st"><small>Download on the</small><span>App Store</span></span>
+        <a href="https://symonskitechen.web.app" class="store" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+          <span class="st"><small>iPhone users?</small><span>Order on Web</span></span>
         </a>
-        <a href="#" class="store">
+        <a href="https://play.google.com/store/apps/details?id=com.symonskitchin.symons_app" class="store" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24"><path d="M3.6 2.3c-.3.3-.5.7-.5 1.3v16.8c0 .6.2 1 .5 1.3l.1.1L13 12.6v-.2L3.7 2.2l-.1.1zM16.3 15.9l-3.1-3.1v-.2l3.1-3.1.1.1 3.7 2.1c1.1.6 1.1 1.6 0 2.2l-3.8 2zM15.8 16.4l-3.2-3.2-9 9c.4.4 1 .4 1.7.1l10.5-5.9z"/></svg>
           <span class="st"><small>Get it on</small><span>Google Play</span></span>
         </a>
@@ -377,6 +398,18 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script>
+    function revealAll(){
+      document.querySelectorAll("[data-reveal]").forEach(function(el){
+        el.style.opacity = "1"; el.style.transform = "none";
+      });
+    }
+
+    // Safety net: if GSAP didn't load (offline, ad-blocker, blocked network,
+    // or CDN down), skip the animations and just show the content normally —
+    // so the page never ends up blank.
+    if (!window.gsap) {
+      revealAll();
+    } else {
     gsap.registerPlugin(ScrollTrigger);
 
     // nav background on scroll
@@ -419,6 +452,7 @@
         }
       });
     });
+    } // end GSAP guard
   </script>
 </body>
 </html>
